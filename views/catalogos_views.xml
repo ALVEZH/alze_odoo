@@ -1,0 +1,444 @@
+<odoo>
+    <data>
+        <menuitem id="menu_alimento_root" name="Reparto Alimento" />
+        <menuitem id="menu_alimento_catalogos" name="Catálogos" parent="menu_alimento_root" />
+
+        <menuitem
+            id="menu_alimento_configuracion"
+            name="Configuración"
+            parent="menu_alimento_root"
+            sequence="90" />
+
+
+        <!-- TOLVA -->
+        <record id="view_tolva_tree" model="ir.ui.view">
+            <field name="name">alimento.tolva.tree</field>
+            <field name="model">alimento.tolva</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="capacidad_ton" />
+                    <field name="compartimientos" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+        <record id="view_tolva_form" model="ir.ui.view">
+            <field name="name">alimento.tolva.form</field>
+            <field name="model">alimento.tolva</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="capacidad_ton" />
+                            <field name="compartimientos" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+
+            </field>
+        </record>
+        <record id="action_tolva" model="ir.actions.act_window">
+            <field name="name">Tolvas</field>
+            <field name="res_model">alimento.tolva</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_tolva" name="Tolvas" parent="menu_alimento_catalogos"
+            action="action_tolva" />
+
+
+        <!-- CHOFER -->
+        <record id="view_chofer_tree" model="ir.ui.view">
+            <field name="name">alimento.chofer.tree</field>
+            <field name="model">alimento.chofer</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="phone" />
+                    <field name="tolva_id" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+        <record id="view_chofer_form" model="ir.ui.view">
+            <field name="name">alimento.chofer.form</field>
+            <field name="model">alimento.chofer</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="phone" />
+                            <field name="tolva_id" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="action_chofer" model="ir.actions.act_window">
+            <field name="name">Choferes</field>
+            <field name="res_model">alimento.chofer</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_chofer" name="Choferes" parent="menu_alimento_catalogos"
+            action="action_chofer" />
+
+        <!-- ALIMENTO -->
+        <record id="view_feed_tree" model="ir.ui.view">
+            <field name="name">alimento.feed.tree</field>
+            <field name="model">alimento.feed</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="clave" />
+                    <field name="especie_id" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+        <record id="view_feed_form" model="ir.ui.view">
+            <field name="name">alimento.feed.form</field>
+            <field name="model">alimento.feed</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="clave" />
+                            <field name="especie_id" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="action_feed" model="ir.actions.act_window">
+            <field name="name">Alimentos</field>
+            <field name="res_model">alimento.feed</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_feed" name="Alimentos" parent="menu_alimento_catalogos"
+            action="action_feed" />
+
+        <!-- DESTINO -->
+        <record id="view_destino_tree" model="ir.ui.view">
+            <field name="name">alimento.destino.tree</field>
+            <field name="model">alimento.destino</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="tipo" />
+                    <field name="casetas" invisible="tipo != 'seccion'" />
+
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+        <record id="view_destino_form" model="ir.ui.view">
+            <field name="name">alimento.destino.form</field>
+            <field name="model">alimento.destino</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="tipo" />
+                            <field name="casetas"
+                                invisible="tipo != 'seccion'"
+                                required="tipo == 'seccion'" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="action_destino" model="ir.actions.act_window">
+            <field name="name">Destinos</field>
+            <field name="res_model">alimento.destino</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <menuitem id="menu_destino" name="Destinos" parent="menu_alimento_catalogos"
+            action="action_destino" />
+
+        <!-- CASETAS -->
+        <record id="view_caseta_tree" model="ir.ui.view">
+            <field name="name">alimento.caseta.tree</field>
+            <field name="model">alimento.caseta</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="destino_id" />
+                    <field name="tipo_ave" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_caseta_form" model="ir.ui.view">
+            <field name="name">alimento.caseta.form</field>
+            <field name="model">alimento.caseta</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="destino_id" />
+                            <field name="tipo_ave" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_caseta" model="ir.actions.act_window">
+            <field name="name">Casetas</field>
+            <field name="res_model">alimento.caseta</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem
+            id="menu_caseta"
+            name="Casetas"
+            parent="menu_alimento_catalogos"
+            action="action_caseta" />
+
+        <!-- MEDICACIONES -->
+        <record id="view_medicacion_tree" model="ir.ui.view">
+            <field name="name">alimento.medicacion.tree</field>
+            <field name="model">alimento.medicacion</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name" />
+                    <field name="descripcion" />
+                    <field name="especie_id" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_medicacion_form" model="ir.ui.view">
+            <field name="name">alimento.medicacion.form</field>
+            <field name="model">alimento.medicacion</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" />
+                            <field name="descripcion" />
+                            <field name="especie_id" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_medicacion" model="ir.actions.act_window">
+            <field name="name">Medicaciones</field>
+            <field name="res_model">alimento.medicacion</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_medicacion"
+            name="Medicaciones"
+            parent="menu_alimento_catalogos"
+            action="action_medicacion" />
+
+        <!-- ESPECIE -->
+
+        <record id="view_especie_tree" model="ir.ui.view">
+            <field name="name">alimento.especie.tree</field>
+            <field name="model">alimento.especie</field>
+            <field name="arch" type="xml">
+                <tree>
+
+                    <field name="clave" />
+
+                    <field name="name" />
+
+                    <field name="active" />
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_especie_form" model="ir.ui.view">
+            <field name="name">alimento.especie.form</field>
+            <field name="model">alimento.especie</field>
+            <field name="arch" type="xml">
+                <form>
+
+                    <sheet>
+
+                        <group>
+
+                            <field name="clave" />
+
+                            <field name="name" />
+
+                            <field name="active" />
+
+                        </group>
+
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="action_especie" model="ir.actions.act_window">
+            <field name="name">Especies</field>
+            <field name="res_model">alimento.especie</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem
+            id="menu_especie"
+            name="Especies"
+            parent="menu_alimento_catalogos"
+            action="action_especie" />
+
+
+        <!-- Personal -->
+        <record id="view_personal_tree" model="ir.ui.view">
+            <field name="name">alimento.personal.tree</field>
+            <field name="model">alimento.personal</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nombre_completo" />
+                    <field name="numero" />
+                    <field name="cargo" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- FORM -->
+
+        <record id="view_personal_form" model="ir.ui.view">
+            <field name="name">alimento.personal.form</field>
+            <field name="model">alimento.personal</field>
+            <field name="arch" type="xml">
+                <form>
+
+                    <sheet>
+
+                        <group>
+
+                            <field name="nombre_completo" />
+
+                            <field name="numero" />
+
+                            <field name="cargo" />
+
+                            <field name="active" />
+
+                        </group>
+
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <!-- ACTION -->
+
+        <record id="action_personal" model="ir.actions.act_window">
+            <field name="name">Personal</field>
+            <field name="res_model">alimento.personal</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="menu_personal"
+            name="Personal"
+            parent="menu_alimento_catalogos"
+            action="action_personal" />
+
+        <!-- CONSUMO POR AVE -->
+        <record id="view_consumo_ave_tree" model="ir.ui.view">
+            <field name="name">alimento.consumo.ave.tree</field>
+            <field name="model">alimento.consumo.ave</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="tipo_ave" />
+                    <field name="semana_edad" />
+                    <field name="consumo_kg" />
+                    <field name="active" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_consumo_ave_form" model="ir.ui.view">
+            <field name="name">alimento.consumo.ave.form</field>
+            <field name="model">alimento.consumo.ave</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="tipo_ave" />
+                            <field name="semana_edad" />
+                            <field name="consumo_kg" />
+                            <field name="active" />
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" />
+                        <field name="activity_ids" />
+                        <field name="message_ids" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_consumo_ave" model="ir.actions.act_window">
+            <field name="name">Consumo por Ave</field>
+            <field name="res_model">alimento.consumo.ave</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem
+            id="menu_consumo_ave"
+            name="Consumo por Ave"
+            parent="menu_alimento_catalogos"
+            action="action_consumo_ave"
+        />
+
+
+    </data>
+</odoo> 

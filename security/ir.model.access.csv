@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_chofer,chofer,model_alimento_chofer,,1,1,1,1
+access_tolva,tolva,model_alimento_tolva,,1,1,1,1
+access_feed,feed,model_alimento_feed,,1,1,1,1
+access_destino,destino,model_alimento_destino,,1,1,1,1
+access_medicacion,medicacion,model_alimento_medicacion,,1,1,1,1
+access_personal,personal,model_alimento_personal,,1,1,1,1
+access_consumo_ave,access_consumo_ave,model_alimento_consumo_ave,,1,1,1,1
+access_especie,access_especie,model_alimento_especie,,1,1,1,1
+access_caseta,access_caseta,model_alimento_caseta,,1,1,1,1
